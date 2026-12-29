@@ -158,7 +158,7 @@ All listing endpoints accept a `query` object and `pagination` object:
 |-------|-------------|
 | `draft` | Not visible publicly |
 | `published` | Live and visible |
-| `scheduled` | Will go live at `published_at` |
+| `scheduled` | Published once `published_at` passes, by `blog:publish-scheduled` (runs every minute; needs the Laravel scheduler cron) |
 | `archived` | Hidden from public |
 
 ## Namespace Reference

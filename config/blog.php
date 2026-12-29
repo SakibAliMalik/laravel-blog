@@ -19,6 +19,17 @@ return [
     'storage_disk' => 'public',
 
     /*
+     * Public site URL used for canonical links and the logo in the article schema.
+     * Falls back to app.url.
+     */
+    'frontend_url' => env('FRONTEND_URL'),
+
+    /*
+     * Publisher name in the article schema. Falls back to app.name.
+     */
+    'publisher_name' => env('BLOG_PUBLISHER_NAME'),
+
+    /*
      * File types accepted by the media upload, checked against the file contents.
      * Do not add scripts or markup (php, html, svg): uploads are served publicly.
      */

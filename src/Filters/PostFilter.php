@@ -56,9 +56,14 @@ class PostFilter extends Filters
         }
 
         $term = '%' . $this->normalizeString($value) . '%';
-        $this->builder->whereHas('author', function ($query) use ($term) {
-            $query->where('name', 'like', $term)
-                ->orWhere('email', 'like', $term);
+        $columns = array_merge((array) config('blog.user_name_attribute', 'name'), ['email']);
+
+        $this->builder->whereHas('author', function ($query) use ($term, $columns) {
+            $query->where(function ($query) use ($term, $columns) {
+                foreach ($columns as $column) {
+                    $query->orWhere($column, 'like', $term);
+                }
+            });
         });
     }
 

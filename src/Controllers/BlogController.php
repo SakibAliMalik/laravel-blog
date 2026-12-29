@@ -218,7 +218,7 @@ class BlogController extends Controller
 
     private function buildPostSchema(Post $post): array
     {
-        $frontendUrl = rtrim((string) (config('app.frontend_url') ?: config('app.url')), '/');
+        $frontendUrl = rtrim((string) (config('blog.frontend_url') ?: config('app.frontend_url') ?: config('app.url')), '/');
         $categorySlug = $post->category?->slug;
         $canonicalPath = $categorySlug ? "resources/{$categorySlug}/{$post->slug}" : "resources/{$post->slug}";
         $canonicalUrl = $post->canonical_url ?: "{$frontendUrl}/{$canonicalPath}";
@@ -241,7 +241,7 @@ class BlogController extends Controller
             ],
             'publisher' => [
                 '@type' => 'Organization',
-                'name' => 'Jump Recruiter',
+                'name' => config('blog.publisher_name') ?: config('app.name'),
                 'logo' => [
                     '@type' => 'ImageObject',
                     'url' => $publisherLogoUrl,
