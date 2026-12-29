@@ -19,6 +19,16 @@ return [
     'storage_disk' => 'public',
 
     /*
+     * File types accepted by the media upload, checked against the file contents.
+     * Do not add scripts or markup (php, html, svg): uploads are served publicly.
+     */
+    'upload_mimes' => [
+        'jpg', 'jpeg', 'png', 'gif', 'webp',
+        'pdf', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'csv', 'txt',
+        'mp4', 'webm', 'mov', 'mp3', 'wav', 'ogg',
+    ],
+
+    /*
      * Prefix applied to all blog table names.
      * Default: '' → posts, categories, tags, etc.
      * Set to 'blog_' to use prefixed table names: blog_posts, blog_categories, etc.

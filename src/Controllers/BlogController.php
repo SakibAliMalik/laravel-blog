@@ -163,12 +163,14 @@ class BlogController extends Controller
                 ->get();
             $data['other_categories'] = Category::where('id', '!=', $post->category_id)
                 ->select('id', 'name', 'slug')
-                ->withCount('posts')
+                ->withCount(['posts' => fn($q) => $q->published()])
                 ->orderBy('posts_count', 'desc')
                 ->take(3)
                 ->get();
             $data['trending_resource'] = Post::where('category_id', $post->category_id)
                 ->where('id', '!=', $post->id)
+                ->published()
+                ->reorder()
                 ->select('id', 'title', 'slug', 'featured_image', 'status', 'published_at', 'views_count', 'read_time')
                 ->latest('views_count')
                 ->take(6)
