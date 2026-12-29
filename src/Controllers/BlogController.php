@@ -52,7 +52,7 @@ class BlogController extends Controller
             $query = Post::query()
                 ->filter($postFilter)
                 ->published()
-                ->select('id', 'category_id', 'title', 'slug', 'featured_image', 'status', 'read_time', 'published_at')
+                ->select('id', 'category_id', 'title', 'slug', 'excerpt', 'featured_image', 'status', 'read_time', 'published_at')
                 ->with('category:id,name,slug');
 
             $result = $this->handlePagination($query, [], [], request()->boolean('pagination.export', false));
@@ -220,7 +220,11 @@ class BlogController extends Controller
     {
         $frontendUrl = rtrim((string) (config('blog.frontend_url') ?: config('app.frontend_url') ?: config('app.url')), '/');
         $categorySlug = $post->category?->slug;
-        $canonicalPath = $categorySlug ? "resources/{$categorySlug}/{$post->slug}" : "resources/{$post->slug}";
+        $canonicalPath = ltrim(str_replace(
+            ['{category}/', '{slug}'],
+            [$categorySlug ? "{$categorySlug}/" : '', $post->slug],
+            config('blog.post_path')
+        ), '/');
         $canonicalUrl = $post->canonical_url ?: "{$frontendUrl}/{$canonicalPath}";
         $imageUrl = $this->absoluteUrl($post->og_image ?: $post->featured_image);
         $authorUrl = $this->resolveAuthorUrl($post->author);

@@ -25,6 +25,12 @@ return [
     'frontend_url' => env('FRONTEND_URL'),
 
     /*
+     * Path of a post on the public site, used for the canonical URL.
+     * Placeholders: {category}/ and {slug}.
+     */
+    'post_path' => 'resources/{category}/{slug}',
+
+    /*
      * Publisher name in the article schema. Falls back to app.name.
      */
     'publisher_name' => env('BLOG_PUBLISHER_NAME'),
